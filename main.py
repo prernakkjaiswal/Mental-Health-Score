@@ -62,16 +62,4 @@ def predict(data:Student):
     prediction = model.predict(input_rows)[0]
     return PredictionResponse(predicated_mental_health_score=round(float(prediction), 2))
 
-import os
-import uvicorn
-from fastapi import FastAPI
 
-app = FastAPI()
-
-@app.get("/")
-def health_check():
-    return {"status": "ok"}
-
-if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 2200))
-    uvicorn.run("main:app", host="0.0.0.0", port=port)
